@@ -1,6 +1,6 @@
 package com.bootcamp.account_service.dto.response;
 
-import com.bootcamp.account_service.model.CustomerType;
+import com.bootcamp.account_service.model.enums.CustomerType;
 
 public record CustomerResponse(
         String id,

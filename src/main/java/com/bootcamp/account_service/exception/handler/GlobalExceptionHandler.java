@@ -1,5 +1,8 @@
-package com.bootcamp.account_service.exception;
+package com.bootcamp.account_service.exception.handler;
 
+import com.bootcamp.account_service.dto.response.ErrorResponse;
+import com.bootcamp.account_service.exception.custom.AccountNotFoundException;
+import com.bootcamp.account_service.exception.custom.BusinessLogicException;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -19,7 +22,7 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(AccountNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNotFoundException(AccountNotFoundException ex){
+    public ResponseEntity<ErrorResponse> handleNotFoundException(AccountNotFoundException ex) {
         log.warn("Account not found" + ex.getMessage());
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());
     }
@@ -40,7 +43,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleGeneralException(Exception ex){
+    public ResponseEntity<ErrorResponse> handleGeneralException(Exception ex) {
         log.error("Unexpected error", ex);
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error");
     }
@@ -60,7 +63,7 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.SERVICE_UNAVAILABLE, "Circuit breaker is open");
     }
 
-    private ResponseEntity<ErrorResponse> buildResponse(HttpStatus status, String message){
+    private ResponseEntity<ErrorResponse> buildResponse(HttpStatus status, String message) {
         return ResponseEntity.status(status)
                 .body(new ErrorResponse(status.value(), message, LocalDateTime.now()));
     }

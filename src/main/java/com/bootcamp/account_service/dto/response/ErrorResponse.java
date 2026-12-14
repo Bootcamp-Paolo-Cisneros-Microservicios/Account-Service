@@ -1,4 +1,4 @@
-package com.bootcamp.account_service.exception;
+package com.bootcamp.account_service.dto.response;
 
 import java.time.LocalDateTime;
 

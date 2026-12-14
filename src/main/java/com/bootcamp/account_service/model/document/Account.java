@@ -1,5 +1,6 @@
-package com.bootcamp.account_service.model;
+package com.bootcamp.account_service.model.document;
 
+import com.bootcamp.account_service.model.enums.AccountType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

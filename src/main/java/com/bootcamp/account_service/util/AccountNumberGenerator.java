@@ -1,6 +1,6 @@
 package com.bootcamp.account_service.util;
 
-import com.bootcamp.account_service.model.AccountType;
+import com.bootcamp.account_service.model.enums.AccountType;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ThreadLocalRandom;
@@ -20,7 +20,7 @@ public class AccountNumberGenerator {
                 randomDigits(2));
     }
 
-    private String randomDigits(int length){
+    private String randomDigits(int length) {
         return ThreadLocalRandom.current()
                 .ints(length, 0, 10)
                 .mapToObj(String::valueOf)

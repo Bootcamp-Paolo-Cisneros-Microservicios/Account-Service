@@ -3,11 +3,12 @@ package com.bootcamp.account_service.service.strategy;
 import com.bootcamp.account_service.config.AccountProperties;
 import com.bootcamp.account_service.dto.request.AccountRequest;
 import com.bootcamp.account_service.dto.response.CustomerResponse;
-import com.bootcamp.account_service.exception.BusinessLogicException;
-import com.bootcamp.account_service.model.Account;
-import com.bootcamp.account_service.model.AccountType;
-import com.bootcamp.account_service.model.CustomerType;
+import com.bootcamp.account_service.exception.custom.BusinessLogicException;
+import com.bootcamp.account_service.model.document.Account;
+import com.bootcamp.account_service.model.enums.AccountType;
+import com.bootcamp.account_service.model.enums.CustomerType;
 import com.bootcamp.account_service.repository.AccountRepository;
+import com.bootcamp.account_service.service.interfaces.AccountRuleStrategy;
 import io.reactivex.rxjava3.core.Completable;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -29,14 +30,14 @@ public class PersonalAccountStrategy implements AccountRuleStrategy {
     @Override
     public Completable validate(CustomerResponse customerResponse, AccountRequest accountRequest) {
         if (accountRequest.accountType() == AccountType.FIXED_TERM) {
-            return accountRequest.movementDay() == null
-                    ? Completable.error(new BusinessLogicException("Fixed term accounts requiere  a movement day"))
-                    : Completable.complete();
+            return validateMovementDay(accountRequest.accountType(), accountRequest.movementDay());
         }
-        return accountRepository.existsByCustomerIdAndAccountType(accountRequest.customerId(), accountRequest.accountType())
+        return accountRepository
+                .existsByCustomerIdAndAccountType(accountRequest.customerId(), accountRequest.accountType())
                 .flatMapCompletable(
                         exists -> exists ? Completable.error(
-                                new BusinessLogicException("Personal customer already has a " + accountRequest.accountType() + "account"))
+                                new BusinessLogicException("Personal customer already has a "
+                                        + accountRequest.accountType() + " account"))
                                 : Completable.complete());
     }
 
@@ -52,5 +53,16 @@ public class PersonalAccountStrategy implements AccountRuleStrategy {
      }
      account.setHolders(null);
      account.setAuthorizedSigners(null);
+    }
+
+    @Override
+    public Completable validateUpdate(Account account, AccountRequest accountRequest) {
+        return validateMovementDay(account.getAccountType(), accountRequest.movementDay());
+    }
+
+    private Completable validateMovementDay(AccountType accountType, Integer movementDay) {
+        return accountType == AccountType.FIXED_TERM && movementDay == null
+                ? Completable.error(new BusinessLogicException("Fixed term accounts require a movement day"))
+                : Completable.complete();
     }
 }

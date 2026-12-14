@@ -3,7 +3,7 @@ package com.bootcamp.account_service.mapper;
 import com.bootcamp.account_service.dto.request.AccountRequest;
 import com.bootcamp.account_service.dto.response.AccountResponse;
 import com.bootcamp.account_service.dto.response.BalanceResponse;
-import com.bootcamp.account_service.model.Account;
+import com.bootcamp.account_service.model.document.Account;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;

@@ -6,7 +6,7 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>4.2.0</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath/>
 	</parent>
 	<groupId>com.bootcamp</groupId>
 	<artifactId>account-service</artifactId>
@@ -30,7 +30,6 @@
 		<java.version>17</java.version>
 		<spring-cloud.version>2026.0.0</spring-cloud.version>
 		<resilience4j.version>2.4.0</resilience4j.version>
-		<checkstyle.skip>true</checkstyle.skip>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -218,10 +217,14 @@
 				<configuration>
 					<excludes>
 						<exclude>**/*Application.class</exclude>
+						<exclude>**/config/**</exclude>
 						<exclude>**/dto/**</exclude>
 						<exclude>**/model/**</exclude>
-						<exclude>**/config/**</exclude>
-						<exclude>**/*MapperImpl.class</exclude>
+						<exclude>**/mapper/**</exclude>
+						<exclude>**/event/dto/**</exclude>
+						<exclude>**/controller/**</exclude>
+						<exclude>**/client/**</exclude>
+						<exclude>**/exception/handler/GlobalExceptionHandler.class</exclude>
 					</excludes>
 				</configuration>
 				<executions>

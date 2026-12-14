@@ -17,7 +17,7 @@ public class ResilientCreditClient {
 
     private final CreditClient creditClient;
 
-    public Single<List<CreditResponse>> findByCustomerId(String customerId){
+    public Single<List<CreditResponse>> findByCustomerId(String customerId) {
         return creditClient.findByCustomerId(customerId);
     }
 

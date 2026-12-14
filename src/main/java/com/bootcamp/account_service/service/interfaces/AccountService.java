@@ -1,8 +1,10 @@
-package com.bootcamp.account_service.service;
+package com.bootcamp.account_service.service.interfaces;
 
 import com.bootcamp.account_service.dto.request.AccountRequest;
 import com.bootcamp.account_service.dto.response.AccountResponse;
 import com.bootcamp.account_service.dto.response.BalanceResponse;
+import com.bootcamp.account_service.event.dto.AccountMovementRequestedEvent;
+import com.bootcamp.account_service.event.dto.AccountMovementResultEvent;
 import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.core.Single;
@@ -19,4 +21,5 @@ public interface AccountService {
     Completable delete(String id);
     Single<BalanceResponse> getBalance(String id);
     Single<AccountResponse> updateBalance(String id, BigDecimal amount);
+    Single<AccountMovementResultEvent> processMovement(AccountMovementRequestedEvent event);
 }

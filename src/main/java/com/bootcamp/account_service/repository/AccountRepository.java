@@ -1,7 +1,7 @@
 package com.bootcamp.account_service.repository;
 
-import com.bootcamp.account_service.model.Account;
-import com.bootcamp.account_service.model.AccountType;
+import com.bootcamp.account_service.model.document.Account;
+import com.bootcamp.account_service.model.enums.AccountType;
 import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.core.Maybe;
 import io.reactivex.rxjava3.core.Single;

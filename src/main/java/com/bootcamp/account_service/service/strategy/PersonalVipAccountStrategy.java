@@ -3,10 +3,11 @@ package com.bootcamp.account_service.service.strategy;
 import com.bootcamp.account_service.config.AccountProperties;
 import com.bootcamp.account_service.dto.request.AccountRequest;
 import com.bootcamp.account_service.dto.response.CustomerResponse;
-import com.bootcamp.account_service.exception.BusinessLogicException;
-import com.bootcamp.account_service.model.Account;
-import com.bootcamp.account_service.model.AccountType;
-import com.bootcamp.account_service.model.CustomerType;
+import com.bootcamp.account_service.exception.custom.BusinessLogicException;
+import com.bootcamp.account_service.model.document.Account;
+import com.bootcamp.account_service.model.enums.AccountType;
+import com.bootcamp.account_service.model.enums.CustomerType;
+import com.bootcamp.account_service.service.interfaces.AccountRuleStrategy;
 import io.reactivex.rxjava3.core.Completable;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -46,11 +47,17 @@ public class PersonalVipAccountStrategy implements  AccountRuleStrategy {
         }
     }
 
+    @Override
+    public Completable validateUpdate(Account account, AccountRequest accountRequest) {
+        return personalAccountStrategy.validateUpdate(account, accountRequest);
+    }
+
     private Completable validateMinimumBalance(AccountRequest accountRequest) {
         BigDecimal openingAmount = Objects.requireNonNullElse(accountRequest.openingAmount(), BigDecimal.ZERO);
         return openingAmount.compareTo(accountProperties.vipMinimumDailyAverage()) < 0
                 ? Completable.error(new BusinessLogicException(
-                        "VIP savings accounts require an amount of at least" + accountProperties.vipMinimumDailyAverage()))
+                        "VIP savings accounts require an amount of at least "
+                                + accountProperties.vipMinimumDailyAverage()))
                 : Completable.complete();
     }
 

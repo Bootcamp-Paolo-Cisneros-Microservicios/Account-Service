@@ -1,7 +1,8 @@
 package com.bootcamp.account_service.service.strategy;
 
-import com.bootcamp.account_service.exception.BusinessLogicException;
-import com.bootcamp.account_service.model.CustomerType;
+import com.bootcamp.account_service.exception.custom.BusinessLogicException;
+import com.bootcamp.account_service.model.enums.CustomerType;
+import com.bootcamp.account_service.service.interfaces.AccountRuleStrategy;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -17,6 +18,6 @@ public class AccountRuleStrategyFactory {
         return strategies.stream()
                 .filter(strategy -> strategy.customerType() == customerType)
                 .findFirst()
-                .orElseThrow(() -> new BusinessLogicException("No account rules defined for" + customerType));
+                .orElseThrow(() -> new BusinessLogicException("No account rules defined for " + customerType));
     }
 }

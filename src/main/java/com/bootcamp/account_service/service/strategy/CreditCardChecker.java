@@ -1,8 +1,8 @@
 package com.bootcamp.account_service.service.strategy;
 
 import com.bootcamp.account_service.client.credit.ResilientCreditClient;
-import com.bootcamp.account_service.exception.BusinessLogicException;
-import com.bootcamp.account_service.model.CreditType;
+import com.bootcamp.account_service.exception.custom.BusinessLogicException;
+import com.bootcamp.account_service.model.enums.CreditType;
 import io.reactivex.rxjava3.core.Completable;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -20,7 +20,8 @@ public class CreditCardChecker {
                 .flatMapCompletable(hasCard ->
                         hasCard ? Completable.complete()
                                 : Completable.error(
-                                        new BusinessLogicException("Customer must have a credit card to open this account"))
+                                        new BusinessLogicException(
+                                                "Customer must have a credit card to open this account"))
                         );
     }
 }
